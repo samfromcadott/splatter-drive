@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://cnhldenofyads"]
+
+[ext_resource type="PackedScene" uid="uid://cjw0tyk75oapj" path="res://objects/car.tscn" id="1_h3lgv"]
+[ext_resource type="PackedScene" uid="uid://briyuxj2uj58k" path="res://objects/zombie.tscn" id="2_f47dj"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f47dj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d5ml3"]
+size = Vector3(1, 4.00986, 1)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_seovh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1a1fu"]
+albedo_texture = SubResource("PlaceholderTexture2D_seovh")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_cte05"]
+material = SubResource("StandardMaterial3D_1a1fu")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_h3lgv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f47dj"]
+albedo_texture = SubResource("PlaceholderTexture2D_h3lgv")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_d5ml3"]
+material = SubResource("StandardMaterial3D_f47dj")
+size = Vector2(16, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h3lgv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f47dj"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Car" parent="." instance=ExtResource("1_h3lgv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5106, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_f47dj")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.98875, -7)
+shape = SubResource("BoxShape3D_d5ml3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 4.04633, 0, 0, 0, 1, -6, 1.96436, -7)
+mesh = SubResource("BoxMesh_cte05")
+skeleton = NodePath("")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.276761, -0.581957, 0.764676, 0, 0.795759, 0.605613, -0.960939, -0.16761, 0.220235, 5.61755, 7.04884, 4.58488)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("QuadMesh_d5ml3")
+
+[node name="Zombie" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 3.51386, 0.803061, 4.11469)
+
+[node name="Zombie2" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 4.22696, 0.803061, 4.99156)
+
+[node name="Zombie3" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 2.99953, 0.803061, 5.15408)
+
+[node name="Zombie4" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 2.34275, 0.803061, 4.35794)
+
+[node name="Zombie5" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 3.38173, 0.803061, 5.9909)
+
+[node name="Zombie6" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 1.54425, 0.803062, 5.41583)
+
+[node name="Zombie7" parent="." instance=ExtResource("2_f47dj")]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 2.11517, 0.803062, 6.29571)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.50875, 9.06841)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_h3lgv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_f47dj")
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(0.725062, 0, 0.688684, 0, 1, 0, -0.688684, 0, 0.725062, 0, 3.21897, 9.06841)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
+mesh = SubResource("BoxMesh_h3lgv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+shape = SubResource("BoxShape3D_f47dj")

@@ -1,0 +1,124 @@
+[gd_scene load_steps=14 format=3 uid="uid://cjw0tyk75oapj"]
+
+[ext_resource type="Script" uid="uid://dlf0s1atk4xom" path="res://src/car.gd" id="1_ldg6b"]
+[ext_resource type="AudioStream" uid="uid://6583ixa2yeuk" path="res://audio/impact_1.wav" id="2_0wtbc"]
+[ext_resource type="AudioStream" uid="uid://6we152rqid4d" path="res://audio/engine.wav" id="2_5hpga"]
+[ext_resource type="Script" uid="uid://cdyd3kckgxvp8" path="res://src/camera.gd" id="2_bvrng"]
+[ext_resource type="AudioStream" uid="uid://bih4op8pxpvci" path="res://audio/impact_2.wav" id="3_5hpga"]
+[ext_resource type="AudioStream" uid="uid://bwnaq8tlljx7m" path="res://audio/impact_3.wav" id="4_nb46o"]
+[ext_resource type="AudioStream" uid="uid://mq2vv2i082ir" path="res://audio/impact_4.wav" id="5_tgntg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bvrng"]
+albedo_color = Color(0.116823, 0.333806, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6serc"]
+material = SubResource("StandardMaterial3D_bvrng")
+size = Vector3(1.75, 1.4, 4.8)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ldg6b"]
+points = PackedVector3Array(-0.864975, -0.7, -2.30977, 0.875, 0.67748, 2.33016, 0.867356, -0.7, 2.30977, -0.875, 0.679365, 2.33651, 0.875, 0.67748, -2.33016, -0.875, 0.679365, -2.33651, -0.864975, -0.7, 2.30977, 0.867356, -0.7, -2.30977)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mg835"]
+streams_count = 4
+stream_0/stream = ExtResource("2_0wtbc")
+stream_1/stream = ExtResource("3_5hpga")
+stream_2/stream = ExtResource("4_nb46o")
+stream_3/stream = ExtResource("5_tgntg")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ldg6b"]
+height = 0.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hpga"]
+size = Vector3(3.71582, 1.66528, 1.29611)
+
+[node name="Car" type="VehicleBody3D"]
+script = ExtResource("1_ldg6b")
+engine_force_value = 200.0
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6serc")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_ldg6b")
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_5hpga")
+pitch_scale = 0.05
+autoplay = true
+
+[node name="ImpactSound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_mg835")
+
+[node name="WheelFrontLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.978931, -0.658147, 1.79439)
+use_as_steering = true
+suspension_travel = 0.5
+
+[node name="Model" type="MeshInstance3D" parent="WheelFrontLeft"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ldg6b")
+
+[node name="WheelFrontRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.994713, -0.658147, 1.79439)
+use_as_steering = true
+suspension_travel = 0.5
+
+[node name="Model" type="MeshInstance3D" parent="WheelFrontRight"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ldg6b")
+
+[node name="WheelBackLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.978931, -0.658147, -1.75643)
+use_as_traction = true
+suspension_travel = 0.5
+
+[node name="Model" type="MeshInstance3D" parent="WheelBackLeft"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ldg6b")
+
+[node name="WheelBackRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.994713, -0.658147, -1.75643)
+use_as_traction = true
+suspension_travel = 0.5
+
+[node name="Model" type="MeshInstance3D" parent="WheelBackRight"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ldg6b")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="."]
+remote_path = NodePath("../CameraBase")
+update_rotation = false
+update_scale = false
+
+[node name="CameraBase" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("2_bvrng")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraBase"]
+collision_mask = 2
+spring_length = -10.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraBase/SpringArm3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -12.0947)
+fov = 90.0
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthText" type="Label" parent="HUD"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "HEALTH"
+
+[node name="NearZone" type="Area3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="NearZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.223145, 0.00476074, 2.27736)
+shape = SubResource("BoxShape3D_5hpga")

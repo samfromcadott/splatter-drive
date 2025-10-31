@@ -1,0 +1,26 @@
+Halloween Update 2025.10.31
+------------------------------
+
+- Updated to engine version 4.5.1
+
+- Made car 4WD
+
+- Changed car engine force to 300
+
+- Removed LODs from city cell models
+
+- City cells now use box colliders
+
+- Fixed car model
+
+- Reduced impact damage to 1.1
+
+- Reduced zombie impact slowdown to 1.0
+
+- Added controller support
+
+- Show restart message on death
+
+- New wheel texture
+
+- Remixed music

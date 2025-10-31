@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bg1kd4dyemd5t"]
+
+[ext_resource type="Script" uid="uid://c7x2yq1y364tt" path="res://src/gore.gd" id="1_me0hx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ywn6"]
+shading_mode = 0
+albedo_color = Color(0.773855, 3.53761e-06, 0, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+fixed_size = true
+use_point_size = true
+point_size = 2.0
+
+[sub_resource type="PointMesh" id="PointMesh_11mi1"]
+material = SubResource("StandardMaterial3D_5ywn6")
+
+[node name="Gore" type="CPUParticles3D"]
+emitting = false
+amount = 500
+one_shot = true
+mesh = SubResource("PointMesh_11mi1")
+emission_shape = 1
+emission_sphere_radius = 1.5
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+script = ExtResource("1_me0hx")
+
+[connection signal="finished" from="." to="." method="on_finished"]

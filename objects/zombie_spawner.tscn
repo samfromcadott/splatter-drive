@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cud1e3gv6tlt2"]
+
+[ext_resource type="Script" uid="uid://bnnagjeqb3cko" path="res://objects/zombie_spawner.gd" id="1_bl0ga"]
+[ext_resource type="PackedScene" uid="uid://briyuxj2uj58k" path="res://objects/zombie.tscn" id="2_rc8dq"]
+
+[node name="ZombieSpawner" type="Node3D"]
+script = ExtResource("1_bl0ga")
+zombie = ExtResource("2_rc8dq")
+
+[node name="RayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, -2, 0)
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="spawn_zombie"]

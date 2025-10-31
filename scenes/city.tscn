@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://dg8kotcd1qwm8"]
+
+[ext_resource type="MeshLibrary" uid="uid://cynqcmo2e6v8c" path="res://models/city_lib.meshlib" id="1_bih7l"]
+[ext_resource type="Shader" uid="uid://b6idaoe7t46hh" path="res://shaders/psx_dither.gdshader" id="1_drx7m"]
+[ext_resource type="Script" uid="uid://b3pkf0v13f3p0" path="res://src/city.gd" id="1_movw8"]
+[ext_resource type="Script" uid="uid://ce164oqbkmvke" path="res://src/maze.gd" id="1_rqxma"]
+[ext_resource type="PackedScene" uid="uid://cjw0tyk75oapj" path="res://objects/car.tscn" id="2_58ubr"]
+[ext_resource type="PackedScene" uid="uid://cud1e3gv6tlt2" path="res://objects/zombie_spawner.tscn" id="2_oacpt"]
+[ext_resource type="AudioStream" uid="uid://odpg4a8ttr2b" path="res://audio/music.mp3" id="6_2jj31"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8uhr2"]
+shader = ExtResource("1_drx7m")
+shader_parameter/color_depth = 5
+shader_parameter/dithering = true
+
+[sub_resource type="Environment" id="Environment_oacpt"]
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.415981, 0.41598, 0.41598, 1)
+fog_density = 1.0
+fog_depth_begin = 5.0
+fog_depth_end = 25.0
+
+[node name="SubViewportContainer" type="SubViewportContainer"]
+material = SubResource("ShaderMaterial_8uhr2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(320, 240)
+render_target_update_mode = 4
+
+[node name="City" type="Node3D" parent="SubViewport"]
+script = ExtResource("1_movw8")
+zombie_spawner = ExtResource("2_oacpt")
+
+[node name="Sun" type="DirectionalLight3D" parent="SubViewport/City"]
+transform = Transform3D(0.276761, -0.581957, 0.764676, 0, 0.795759, 0.605613, -0.960939, -0.16761, 0.220235, 5.61755, 7.04884, 4.58488)
+light_volumetric_fog_energy = 0.0
+
+[node name="Roads" type="GridMap" parent="SubViewport/City"]
+mesh_library = ExtResource("1_bih7l")
+cell_size = Vector3(48, 9, 48)
+cell_octant_size = 256
+cell_center_y = false
+collision_layer = 3
+script = ExtResource("1_rqxma")
+
+[node name="Car" parent="SubViewport/City" instance=ExtResource("2_58ubr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.1, 168)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport/City"]
+environment = SubResource("Environment_oacpt")
+
+[node name="Music" type="AudioStreamPlayer" parent="SubViewport/City"]
+stream = ExtResource("6_2jj31")
+autoplay = true

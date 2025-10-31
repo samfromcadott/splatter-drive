@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dg8kotcd1qwm8"]
+
+[ext_resource type="MeshLibrary" uid="uid://cynqcmo2e6v8c" path="res://models/city_lib.meshlib" id="1_bih7l"]
+[ext_resource type="Script" uid="uid://ce164oqbkmvke" path="res://src/maze.gd" id="1_rqxma"]
+[ext_resource type="PackedScene" uid="uid://cjw0tyk75oapj" path="res://objects/car.tscn" id="2_58ubr"]
+
+[node name="City" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.276761, -0.581957, 0.764676, 0, 0.795759, 0.605613, -0.960939, -0.16761, 0.220235, 5.61755, 7.04884, 4.58488)
+
+[node name="Roads" type="GridMap" parent="."]
+mesh_library = ExtResource("1_bih7l")
+cell_size = Vector3(48, 9, 48)
+cell_center_y = false
+collision_layer = 3
+data = {
+"cells": PackedInt32Array(0, 65535, 1441792, 65535, 65535, 1441792, 0, 0, 1441792, 65535, 0, 1441792, 1, 65535, 1441792)
+}
+script = ExtResource("1_rqxma")
+
+[node name="Car" parent="." instance=ExtResource("2_58ubr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5147, 7.62939e-06, 26.1411)

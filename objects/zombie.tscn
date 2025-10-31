@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://briyuxj2uj58k"]
+
+[ext_resource type="Script" uid="uid://cx5j6iar8gjua" path="res://src/zombie.gd" id="1_8psf6"]
+[ext_resource type="PackedScene" uid="uid://bg1kd4dyemd5t" path="res://objects/gore.tscn" id="2_knvin"]
+[ext_resource type="PackedScene" uid="uid://db78euhe8xvu" path="res://models/zombie_scene.scn" id="2_qml1x"]
+[ext_resource type="AudioStream" uid="uid://bv0ylqlrmoaee" path="res://audio/moan.wav" id="4_nyp6s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gdt4k"]
+radius = 0.25
+height = 1.6
+
+[node name="Zombie" type="RigidBody3D"]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+script = ExtResource("1_8psf6")
+gore = ExtResource("2_knvin")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_gdt4k")
+
+[node name="RayCast" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, 1.5)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.3299999999999998
+one_shot = true
+
+[node name="Model" parent="." instance=ExtResource("2_qml1x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.800688, 0)
+
+[node name="Moan" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_nyp6s")
+attenuation_model = 2
+max_distance = 20.0
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="check_attack"]

@@ -1,0 +1,221 @@
+[gd_scene load_steps=15 format=3 uid="uid://cjw0tyk75oapj"]
+
+[ext_resource type="Script" uid="uid://dlf0s1atk4xom" path="res://src/car.gd" id="1_ldg6b"]
+[ext_resource type="AudioStream" uid="uid://6we152rqid4d" path="res://audio/engine.wav" id="2_5hpga"]
+[ext_resource type="Script" uid="uid://cdyd3kckgxvp8" path="res://src/camera.gd" id="2_bvrng"]
+[ext_resource type="ArrayMesh" uid="uid://elm8l0g2mxeh" path="res://models/car.obj" id="2_tgntg"]
+[ext_resource type="AudioStream" uid="uid://bih4op8pxpvci" path="res://audio/impact_2.wav" id="3_5hpga"]
+[ext_resource type="Shader" uid="uid://w8qlayax6x5i" path="res://shaders/psx_lit.gdshader" id="3_mg835"]
+[ext_resource type="Texture2D" uid="uid://cis4g3jekg1xt" path="res://models/CarSkinLo.png" id="4_kiamb"]
+[ext_resource type="Texture2D" uid="uid://dyt7g0ionjih7" path="res://models/wheel.png" id="10_bmc3i"]
+[ext_resource type="ArrayMesh" uid="uid://bweu4t4mimq1y" path="res://models/wheel.obj" id="10_nbf5h"]
+[ext_resource type="Theme" uid="uid://bc4kw6242oqsi" path="res://hud_theme.tres" id="11_kiamb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bmc3i"]
+render_priority = 0
+shader = ExtResource("3_mg835")
+shader_parameter/albedo = ExtResource("4_kiamb")
+shader_parameter/jitter = 0.5
+shader_parameter/jitter_z_coordinate = true
+shader_parameter/jitter_depth_independent = true
+shader_parameter/affine_texture_mapping = true
+shader_parameter/affine_texture_intensity = -2.0
+shader_parameter/alpha_scissor = 1.0
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/texture_size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tgntg"]
+margin = 0.5
+size = Vector3(1.7, 1.1477818, 5.36367)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hpga"]
+size = Vector3(1.92664, 1.66528, 5.85753)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sxcjy"]
+render_priority = 0
+shader = ExtResource("3_mg835")
+shader_parameter/albedo = ExtResource("10_bmc3i")
+shader_parameter/jitter = 0.5
+shader_parameter/jitter_z_coordinate = true
+shader_parameter/jitter_depth_independent = true
+shader_parameter/affine_texture_mapping = true
+shader_parameter/affine_texture_intensity = -2.0
+shader_parameter/alpha_scissor = 1.0
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/emission_color = Color(1, 1, 1, 1)
+shader_parameter/texture_size = Vector2(1, 1)
+
+[node name="Car" type="VehicleBody3D"]
+mass = 200.0
+script = ExtResource("1_ldg6b")
+engine_force_value = 300.0
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_tgntg")
+surface_material_override/0 = SubResource("ShaderMaterial_bmc3i")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06335044, -0.021762803)
+shape = SubResource("BoxShape3D_tgntg")
+
+[node name="NearZone" type="Area3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="NearZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00103819, 0.00476074, -0.00334883)
+shape = SubResource("BoxShape3D_5hpga")
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_5hpga")
+pitch_scale = 0.05
+autoplay = true
+bus = &"SFX"
+
+[node name="ImpactSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_5hpga")
+attenuation_model = 2
+bus = &"SFX"
+
+[node name="WheelFrontLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.786102, -0.674086, 1.53763)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.35
+wheel_rest_length = 0.0
+suspension_stiffness = 15.0
+
+[node name="Model" type="MeshInstance3D" parent="WheelFrontLeft"]
+mesh = ExtResource("10_nbf5h")
+surface_material_override/0 = SubResource("ShaderMaterial_sxcjy")
+
+[node name="WheelFrontRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.786, -0.674, 1.538)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.35
+wheel_rest_length = 0.0
+suspension_stiffness = 15.0
+
+[node name="Model" type="MeshInstance3D" parent="WheelFrontRight"]
+mesh = ExtResource("10_nbf5h")
+surface_material_override/0 = SubResource("ShaderMaterial_sxcjy")
+
+[node name="WheelBackLeft" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.786102, -0.674086, -1.33217)
+use_as_traction = true
+wheel_radius = 0.35
+suspension_travel = 0.5
+suspension_stiffness = 15.0
+
+[node name="Model" type="MeshInstance3D" parent="WheelBackLeft"]
+mesh = ExtResource("10_nbf5h")
+surface_material_override/0 = SubResource("ShaderMaterial_sxcjy")
+
+[node name="WheelBackRight" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.786, -0.674, -1.3318)
+use_as_traction = true
+wheel_radius = 0.35
+suspension_travel = 0.5
+suspension_stiffness = 15.0
+
+[node name="Model" type="MeshInstance3D" parent="WheelBackRight"]
+mesh = ExtResource("10_nbf5h")
+surface_material_override/0 = SubResource("ShaderMaterial_sxcjy")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="."]
+remote_path = NodePath("../CameraBase")
+update_rotation = false
+update_scale = false
+
+[node name="CameraBase" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("2_bvrng")
+joy_stick_sensitivity = 0.2
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraBase"]
+collision_mask = 2
+spring_length = -5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraBase/SpringArm3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -12.0947)
+fov = 90.0
+far = 40.0
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Score" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme = ExtResource("11_kiamb")
+text = "KILLS
+13"
+horizontal_alignment = 2
+
+[node name="FPS" type="Label" parent="HUD/MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "FPS"
+
+[node name="TimeDisplay" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = ExtResource("11_kiamb")
+text = "00:00"
+
+[node name="Health" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("11_kiamb")
+text = "HEALTH
+100"
+
+[node name="DeathMessage" type="Label" parent="HUD/MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("11_kiamb")
+theme_override_font_sizes/font_size = 36
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="HUD/MarginContainer/DeathMessage"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -68.5
+offset_top = 15.0
+offset_right = 68.5
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Press R/Start to restart"
+horizontal_alignment = 1
+vertical_alignment = 1

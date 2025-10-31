@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bc4kw6242oqsi"]
+
+[ext_resource type="FontFile" uid="uid://ciufgscrbkuw7" path="res://Creepster-Regular.ttf" id="1_ytbe2"]
+
+[resource]
+Label/colors/font_color = Color(0.856494, 3.65794e-06, 8.66354e-07, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 6
+Label/font_sizes/font_size = 14
+Label/fonts/font = ExtResource("1_ytbe2")
